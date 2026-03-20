@@ -16,6 +16,10 @@ export const ProductModel = {
     return productWithId;
   },
 
+  existsByCategoryId: (categoryId) => {
+    return productsData.some((p) => p.category_id === categoryId);
+  },
+
   update: (id, updatedFields) => {
     const index = productsData.findIndex((p) => p.id === id);
     if (index === -1) return null;
